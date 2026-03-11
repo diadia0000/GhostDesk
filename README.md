@@ -1,4 +1,4 @@
-#  GhostDesk
+# GhostDesk
 
 讓桌面消失，只留下你跟你的專注。  
 GhostDesk 是一款類似 Wallpaper Engine 的模組化桌面管理工具，  
@@ -20,7 +20,7 @@ GhostDesk 是一款類似 Wallpaper Engine 的模組化桌面管理工具，
 
 ## 專案架構
 
-```
+```markdown
 GhostDesk/
 ├── src/
 │   ├── core/           # 核心功能 DLL
@@ -61,6 +61,7 @@ dist\GhostDesk.exe --show-gui
 ```
 
 程式會：
+
 - 自動隱藏桌面（首次啟動）
 - 在系統匣顯示圖示
 - 控制面板預設隱藏，雙擊系統匣圖示顯示
@@ -73,6 +74,7 @@ dist\GhostDesk.exe --show-gui
 
 | 操作方式 | 功能 |
 |----------|------|
+
 | `Ctrl + Shift + D` | 顯示/隱藏 桌面圖示 與 Taskbar |
 | `Ctrl + Shift + Q` | 退出程式 |
 | `滑鼠移至螢幕底部` | 自動彈出 Taskbar |
@@ -85,6 +87,7 @@ dist\GhostDesk.exe --show-gui
 
 | 工具 | 說明 |
 |------|------|
+
 | OS | Windows 10/11 |
 | 編譯器 | MinGW-w64 (推薦) |
 | 架構 | 模組化 DLL + 主程式 |
