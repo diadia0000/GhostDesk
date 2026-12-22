@@ -1,0 +1,40 @@
+[package]
+name = "ghostdesk"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "隱藏桌面圖示與工作列的 Windows 系統匣工具"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "GhostDesk"
+path = "src/main.rs"
+
+[target.'cfg(windows)'.dependencies.windows-sys]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Performance",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Controls_Dialogs",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
