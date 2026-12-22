@@ -1,7 +1,8 @@
 #include <windows.h>
 
 #define IDI_APP_ICON 101
-#define IDB_BACKGROUND 102
+#define IDR_BACKGROUND 102
 
 IDI_APP_ICON ICON "ghost_icon.ico"
-IDB_BACKGROUND BITMAP "background.bmp"
+IDR_BACKGROUND RCDATA "background.jpg"
+1 RT_MANIFEST "app.manifest"

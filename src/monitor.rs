@@ -98,9 +98,8 @@ fn private_bytes() -> usize {
 
 fn format_summary(cpu_percent: f64, memory_bytes: usize) -> String {
     format!(
-        "CPU: {}% | Mem: {}KB",
-        cpu_percent.round() as i32,
-        memory_bytes / 1024
+        "PC CPU {cpu_percent:.0}%  ·  App {:.1} MB",
+        memory_bytes as f64 / (1024.0 * 1024.0)
     )
 }
 
@@ -109,9 +108,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn summary_rounds_cpu_and_truncates_memory() {
-        assert_eq!(format_summary(0.0, 0), "CPU: 0% | Mem: 0KB");
-        assert_eq!(format_summary(12.4, 2047), "CPU: 12% | Mem: 1KB");
-        assert_eq!(format_summary(12.5, 3 << 20), "CPU: 13% | Mem: 3072KB");
+    fn summary_rounds_for_display() {
+        assert_eq!(format_summary(0.0, 0), "PC CPU 0%  ·  App 0.0 MB");
+        assert_eq!(format_summary(12.6, 5 << 19), "PC CPU 13%  ·  App 2.5 MB");
     }
 }
